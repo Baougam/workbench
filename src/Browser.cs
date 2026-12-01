@@ -26,7 +26,19 @@ namespace Workbench
     static class Browser
     {
         public const string Host = "com.workbench.host";
-        public const string Id = "mffnoocgaogljpgadglahpfhiaodlgab";   // aus dem festen Schlüssel im manifest.json
+        public const string Id = "mffnoocgaogljpgadglahpfhiaodlgab";   // aus dem festen Schlüssel im manifest.json (selbst geladen)
+        // Die Stores vergeben eigene IDs – nach der Freigabe hier eintragen (siehe store\ANLEITUNG.md)
+        public const string ChromeStoreId = "";
+        public const string EdgeStoreId = "";
+
+        static string[] Herkuenfte { get { return new[] { Id, ChromeStoreId, EdgeStoreId }.Where(x => x.Length == 32).Select(x => "chrome-extension://" + x + "/").ToArray(); } }
+
+        /// <summary>Store-Seite für diesen Browser, sobald die Erweiterung dort veröffentlicht ist – sonst null.</summary>
+        public static string StoreSeite(Ziel z)
+        {
+            if (z.Name == "Edge") return EdgeStoreId.Length == 32 ? "https://microsoftedge.microsoft.com/addons/detail/" + EdgeStoreId : null;
+            return ChromeStoreId.Length == 32 ? "https://chromewebstore.google.com/detail/" + ChromeStoreId : null;
+        }
 
         static readonly string[] HostSchluessel =
         {
@@ -77,7 +89,7 @@ namespace Workbench
                     { "description", "Workbench" },
                     { "path", Exe },
                     { "type", "stdio" },
-                    { "allowed_origins", new[] { "chrome-extension://" + Id + "/" } }
+                    { "allowed_origins", Herkuenfte }
                 };
                 File.WriteAllText(HostDatei, Store.Json().Serialize(host), new UTF8Encoding(false));
                 foreach (var k in HostSchluessel)
@@ -205,6 +217,13 @@ namespace Workbench
             cfg.Browser = true;
             cfg.Speichern();
             Anmelden();
+            // Im Store veröffentlicht: einfach die Store-Seite öffnen – dort ein Klick auf „Hinzufügen“
+            string store = StoreSeite(z);
+            if (store != null)
+            {
+                try { Process.Start(new ProcessStartInfo(z.Exe, store) { UseShellExecute = false }); } catch (Exception ex) { Log.Fehler("Store öffnen", ex); }
+                return;
+            }
             try { Clipboard.SetText(z.Seite); } catch { }
             string proz = Path.GetFileNameWithoutExtension(z.Exe).ToLowerInvariant();
             var vorher = Fenster(proz);

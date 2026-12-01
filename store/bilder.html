@@ -1,0 +1,77 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+/* Store-Bilder: ?bild=screenshot (1280×800) oder ?bild=kachel (440×280) */
+:root{--ink:#0e1015;--glas:rgba(22,25,32,.9);--rand:rgba(255,255,255,.1);--fg:#e8e9ee;--fg2:#9097a4;--fg3:#5f6573;--amber:#f4b860;--sans:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--fg);background:var(--ink)}
+.screenshot{width:1280px;height:800px;position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 115%,#1d4a45 0%,#1b2236 42%,#0e1015 75%)}
+.browser{position:absolute;left:90px;top:70px;width:1100px;height:600px;border-radius:14px;background:#f5f6f8;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden;color:#1b1d22}
+.leiste{height:52px;background:#e6e8ec;display:flex;align-items:center;gap:10px;padding:0 16px}
+.leiste i{width:12px;height:12px;border-radius:50%;background:#c9ccd3}
+.adresse{flex:1;height:30px;border-radius:15px;background:#fff;margin-left:14px;display:flex;align-items:center;padding:0 14px;font-size:14px;color:#6b7080}
+.seite{padding:40px 60px}
+.seite h1{margin:0 0 6px;font-size:28px;font-weight:600}
+.seite p{margin:0 0 24px;color:#6b7080;font-size:15px}
+.datei{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid #e2e4ea;border-radius:12px;margin-bottom:12px;width:560px;background:#fff}
+.datei .m{width:30px;height:36px;border-radius:5px;background:#f08a7e}
+.datei.zip .m{background:#e9c46a}
+.datei a{color:#2563eb;text-decoration:underline;font-size:15px}
+.datei span{margin-left:auto;font-size:13px;color:#8a8f9c}
+.menue{position:absolute;left:470px;top:255px;width:250px;background:#fff;border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.22);padding:6px;font-size:14px;color:#1b1d22}
+.menue div{padding:8px 12px;border-radius:6px;display:flex;justify-content:space-between}
+.menue .an{background:#eef1f7}
+.menue hr{border:0;border-top:1px solid #eceef2;margin:4px 0}
+.sub{position:absolute;left:716px;top:385px;width:190px}
+.sub .an{background:#fdf2e1;color:#7a4b06}
+.wb{display:flex;align-items:center;gap:8px}
+.wb b{width:16px;height:16px;border-radius:4px;background:linear-gradient(135deg,#f4b860,#e39a3b)}
+.pille{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-radius:999px;background:var(--glas);border:1px solid var(--rand);font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.pille .m{width:16px;height:20px;border-radius:3px;background:#f08a7e}
+.pille .sep{width:1px;height:18px;background:rgba(255,255,255,.14);margin:0 4px}
+.pille .w{font-size:14px;color:var(--fg2);padding:4px 9px;border-radius:9px}
+.pille .w.an{background:rgba(244,184,96,.2);color:var(--amber)}
+.pille .linie{position:absolute;left:22px;right:120px;bottom:2px;height:2px;border-radius:1px;background:var(--amber);opacity:.75}
+.titel{position:absolute;left:90px;top:22px;font-size:20px;font-weight:600;color:var(--fg)}
+.titel span{color:var(--fg2);font-weight:400}
+
+.kachel{width:440px;height:280px;position:relative;overflow:hidden;background:radial-gradient(120% 100% at 30% 120%,#1d4a45 0%,#1b2236 45%,#0e1015 80%);display:flex;flex-direction:column;justify-content:center;padding:0 34px}
+.kachel .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#f4b860,#e39a3b);margin-bottom:18px}
+.kachel h2{margin:0 0 8px;font-size:30px;font-weight:600;letter-spacing:-.01em}
+.kachel p{margin:0;font-size:15px;color:var(--fg2);line-height:1.45}
+.kachel .mini{position:absolute;right:22px;bottom:22px;display:flex;gap:4px;padding:6px 8px;border-radius:999px;background:var(--glas);border:1px solid var(--rand);font-size:12px}
+.kachel .mini span{padding:2px 6px;border-radius:7px;color:var(--fg2)}
+.kachel .mini .an{background:rgba(244,184,96,.2);color:var(--amber)}
+</style></head>
+<body>
+<div id="screenshot" class="screenshot">
+  <div class="titel">Workbench <span>· download now, decide how long to keep it</span></div>
+  <div class="browser">
+    <div class="leiste"><i></i><i></i><i></i><div class="adresse">example.com/downloads</div></div>
+    <div class="seite">
+      <h1>Your documents</h1>
+      <p>Invoices and tickets from this month</p>
+      <div class="datei"><b class="m"></b><a>Invoice_March.pdf</a><span>180 KB</span></div>
+      <div class="datei"><b class="m"></b><a>Concert_Ticket.pdf</a><span>96 KB</span></div>
+      <div class="datei zip"><b class="m"></b><a>Holiday_Photos.zip</a><span>48 MB</span></div>
+    </div>
+    <div class="menue">
+      <div>Open link in new tab</div><div>Copy link address</div><hr>
+      <div class="an"><span class="wb"><b></b>Download with Workbench</span><span>›</span></div>
+      <hr><div>Save link as…</div><div>Inspect</div>
+    </div>
+    <div class="menue sub"><div>For an hour</div><div>For a day</div><div class="an">For a week</div><div>For a month</div><div>Keep forever</div></div>
+  </div>
+  <div class="pille"><b class="m"></b><span>Invoice_March.pdf</span><span class="sep"></span><span class="w">1h</span><span class="w">1d</span><span class="w an">1w</span><span class="w">1m</span><span class="w">∞</span><span class="linie"></span></div>
+</div>
+<div id="kachel" class="kachel">
+  <div class="logo"></div>
+  <h2>Workbench</h2>
+  <p>Right-click any link › Download with Workbench.<br>Files tidy themselves up.</p>
+  <div class="mini"><span>1h</span><span>1d</span><span class="an">1w</span><span>∞</span></div>
+</div>
+<script>
+const b=new URLSearchParams(location.search).get('bild')||'screenshot';
+document.getElementById(b==='kachel'?'screenshot':'kachel').remove();
+</script>
+</body></html>
