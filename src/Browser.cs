@@ -28,7 +28,7 @@ namespace Workbench
         public const string Host = "com.workbench.host";
         public const string Id = "mffnoocgaogljpgadglahpfhiaodlgab";   // aus dem festen Schlüssel im manifest.json (selbst geladen)
         // Die Stores vergeben eigene IDs – nach der Freigabe hier eintragen (siehe store\ANLEITUNG.md)
-        public const string ChromeStoreId = "";
+        public const string ChromeStoreId = "edemmbeiphjpkckooicmbelgogegjejh";   // Chrome Web Store (gilt auch für Brave, Vivaldi)
         public const string EdgeStoreId = "";
 
         static string[] Herkuenfte { get { return new[] { Id, ChromeStoreId, EdgeStoreId }.Where(x => x.Length == 32).Select(x => "chrome-extension://" + x + "/").ToArray(); } }
